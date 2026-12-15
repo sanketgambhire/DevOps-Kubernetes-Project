@@ -85,7 +85,7 @@ The following evidence should be collected as the project progresses:
 | Namespace separation | Four namespace YAMLs created and validated; namespaces created locally | Validated locally |
 | ResourceQuota | Four YAML files passed server-side dry-run validation (not applied) | Server-side dry-run passed |
 | LimitRange | Four YAML files passed server-side dry-run validation (not applied) | Server-side dry-run passed |
-| RBAC | Not yet configured | Pending |
+| RBAC | Payments ServiceAccount, Role and RoleBinding applied; permission tests passed | Validated locally |
 | NetworkPolicies | Not yet configured | Pending |
 | Vault | Not yet configured | Pending |
 | Audit logging | Not yet configured | Pending |
@@ -113,4 +113,5 @@ The proposed Kubernetes platform uses network isolation, least-privilege access,
 This document is a working control-mapping draft. Each control must be implemented, tested, reviewed and supported by appropriate evidence before any compliance claim is made.
 
 Formal PCI-DSS assessment and certification remain outside the scope of this project document.
+
 
