@@ -35,7 +35,7 @@ Important: This is a design and implementation mapping document. It does not est
 |PCI-DSS Requirement|Requirement Summary|Proposed Platform Controls|Evidence Required|
 |-|-|-|-|
 |Req. 1|Install and maintain network security controls|Default-deny NetworkPolicies, approved ingress and egress rules, CNI policy enforcement, ingress controller and WAF|NetworkPolicy YAMLs, network-flow diagrams, connectivity test results|
-|Req. 2|Apply secure configurations to system components|Restricted Pod Security Standards, CIS Kubernetes Benchmark, hardened container configurations, admission policies|Namespace labels, Pod security manifests, kube-bench reports|
+|Req. 2|Apply secure configurations to system components|Development: Privileged enforcement with Baseline audit and warnings; Staging: Baseline enforcement target; Production: Restricted enforcement target; CIS Kubernetes Benchmark and hardened container configurations|Development namespace labels and server-side dry-run validation; Staging and Production profiles documented as targets; kube-bench reports pending|
 |Req. 3|Protect stored account data|Encryption at rest, etcd encryption, encrypted persistent volumes, HashiCorp Vault for sensitive data, secure deletion procedures|Vault configuration, encryption settings, storage encryption evidence|
 |Req. 4|Protect cardholder data during transmission|TLS for application communication, ingress TLS, service-mesh mTLS for service-to-service communication|TLS configuration, certificate records, mTLS validation results|
 |Req. 5|Protect systems and networks from malicious software|Container image vulnerability scanning, trusted image sources, runtime detection with Falco, endpoint protection for nodes|Image scan reports, Falco rules and alerts, node security evidence|
@@ -53,10 +53,10 @@ The platform uses four domain-separated namespaces:
 
 |Namespace|Purpose|Proposed Security Controls|
 |-|-|-|
-|payments|Payment processing services|RBAC, NetworkPolicies, ResourceQuota, LimitRange, Restricted Pod Security|
-|identity|Authentication and identity services|RBAC, NetworkPolicies, ResourceQuota, LimitRange, Restricted Pod Security|
-|customer|Customer-facing services|RBAC, NetworkPolicies, ResourceQuota, LimitRange, Restricted Pod Security|
-|platform|Shared platform services|RBAC, NetworkPolicies, ResourceQuota, LimitRange, Restricted Pod Security|
+|payments|Payment processing services|RBAC, NetworkPolicies, ResourceQuota, LimitRange; Development PSS: Privileged enforce, Baseline audit/warn|
+|identity|Authentication and identity services|RBAC, NetworkPolicies, ResourceQuota, LimitRange; Development PSS: Privileged enforce, Baseline audit/warn|
+|customer|Customer-facing services|RBAC, NetworkPolicies, ResourceQuota, LimitRange; Development PSS: Privileged enforce, Baseline audit/warn|
+|platform|Shared platform services|RBAC, NetworkPolicies, ResourceQuota, LimitRange; Development PSS: Privileged enforce, Baseline audit/warn|
 
 ResourceQuota controls aggregate resource consumption within a namespace.
 
@@ -116,4 +116,5 @@ The proposed Kubernetes platform uses network isolation, least-privilege access,
 This document is a working control-mapping draft. Each control must be implemented, tested, reviewed and supported by appropriate evidence before any compliance claim is made.
 
 Formal PCI-DSS assessment and certification remain outside the scope of this project document.
+
 
