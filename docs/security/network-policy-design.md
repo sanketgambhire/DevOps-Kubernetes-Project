@@ -1,6 +1,7 @@
 ﻿# Kubernetes Network Policy Design
 
 ## 1. Objective
+
 Implement zero-trust network segmentation for the FinServ Digital Kubernetes platform.
 
 ## 2. Payments Namespace
@@ -25,24 +26,28 @@ Policies:
 - customer-default-deny.yaml: Denies ingress and egress by default.
 - customer-allow-dns.yaml: Allows DNS traffic to CoreDNS on UDP/TCP port 53.
 
-## 5. Validation Results
+## 5. Platform Namespace
 
-- Payments default-deny: Server-side dry-run passed.
-- Payments DNS allow: Server-side dry-run passed.
-- Identity default-deny: Server-side dry-run passed.
-- Identity DNS allow: Server-side dry-run passed.
-- Customer default-deny: Server-side dry-run passed.
-- Customer DNS allow: Server-side dry-run passed.
+Policies:
+- platform-default-deny.yaml: Denies ingress and egress by default.
+- platform-allow-dns.yaml: Allows DNS traffic to CoreDNS on UDP/TCP port 53.
+
+## 6. Validation Results
+
+- Payments default-deny and DNS allow: Server-side dry-run passed.
+- Identity default-deny and DNS allow: Server-side dry-run passed.
+- Customer default-deny and DNS allow: Server-side dry-run passed.
+- Platform default-deny and DNS allow: Server-side dry-run passed.
 - Isolated NetworkPolicy ingress enforcement test: Passed.
-- Payments, Identity and Customer workloads: Not deployed.
-- Project policies: Prepared but not applied.
+- Payments, Identity, Customer and Platform workloads: Not deployed.
+- Project policies: Prepared and validated, but not applied.
 
-## 6. Implementation Status
+## 7. Implementation Status
 
 NetworkPolicy manifests are prepared and validated locally.
 Application-specific ingress and egress rules and workload-level testing are pending.
 
-## 7. Security Scope
+## 8. Security Scope
 
 This is a local development project.
 It does not represent production deployment or formal PCI-DSS certification.
