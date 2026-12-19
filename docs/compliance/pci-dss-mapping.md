@@ -89,7 +89,7 @@ The following evidence should be collected as the project progresses:
 |ResourceQuota|Four YAML files passed server-side dry-run validation (not applied)|Server-side dry-run passed|
 |LimitRange|Four YAML files passed server-side dry-run validation (not applied)|Server-side dry-run passed|
 |RBAC|Payments ServiceAccount, Role and RoleBinding applied; permission tests passed|Validated locally|
-|NetworkPolicies|Payments and Identity default-deny and DNS allow manifests created; server-side dry-run passed; isolated ingress enforcement test passed|Prepared; project policies not applied|
+|NetworkPolicies|Payments, Identity and Customer default-deny and DNS allow manifests created; server-side dry-run passed; isolated ingress enforcement test passed|Prepared; project policies not applied|
 |Vault|Not yet configured|Pending|
 |Audit logging|Not yet configured|Pending|
 |Falco|Not yet configured|Pending|
